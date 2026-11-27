@@ -10,13 +10,13 @@ variable "region" {
 }
 
 variable "name" {
-  description = "Prefix for application resources. Use 6 to 22 lowercase letters, digits, or hyphens."
+  description = "Prefix for application resources. Use 6 to 21 lowercase letters, digits, or hyphens."
   type        = string
   default     = "rust-gcp-bootstrap"
 
   validation {
-    condition     = can(regex("^[a-z][a-z0-9-]{4,20}[a-z0-9]$", var.name))
-    error_message = "name must be 6–22 characters and start with a letter and end with a letter or digit."
+    condition     = can(regex("^[a-z][a-z0-9-]{4,19}[a-z0-9]$", var.name))
+    error_message = "name must be 6–21 characters, start with a letter, and end with a letter or digit."
   }
 }
 
@@ -29,7 +29,15 @@ variable "image" {
 variable "firestore_database_id" {
   description = "Name of the Firestore Native database."
   type        = string
-  default     = "app"
+  default     = "app-db"
+
+  validation {
+    condition = var.firestore_database_id == "(default)" || (
+      can(regex("^[a-z][a-z0-9-]{2,61}[a-z0-9]$", var.firestore_database_id)) &&
+      !can(regex("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$", var.firestore_database_id))
+    )
+    error_message = "Use (default) or a Firestore database ID of 4–63 lowercase letters, digits, or hyphens that starts with a letter, ends with a letter or digit, and is not a UUID."
+  }
 }
 
 variable "admin_emails" {
