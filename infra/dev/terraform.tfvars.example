@@ -1,0 +1,12 @@
+project_id = "example-project"
+region     = "asia-northeast1"
+name       = "rust-gcp-bootstrap"
+
+# Set the published image after the first apply creates Artifact Registry.
+# image = "asia-northeast1-docker.pkg.dev/example-project/rust-gcp-bootstrap/server@sha256:YOUR_DIGEST"
+
+# admin_emails                = ["admin@example.com"]
+# cors_allowed_origins        = ["https://app.example.com"]
+# firebase_authorized_domains = ["app.example.com"]
+# batch_schedule              = "0 9 * * *"
+# batch_schedule_paused       = true

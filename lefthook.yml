@@ -12,3 +12,6 @@ pre-commit:
       run: mise exec -- cargo clippy --workspace --all-targets --locked -- -D clippy::suspicious
     - name: ast-grep
       run: mise exec -- ast-grep scan --config sgconfig.yml
+    - name: terraform-fmt
+      glob: "infra/**/*.tf"
+      run: mise exec -- terraform fmt -check -recursive infra
