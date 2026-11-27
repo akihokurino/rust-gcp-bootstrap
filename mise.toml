@@ -10,3 +10,9 @@ docker-compose = "5.1.2"
 
 [tasks."infra:check"]
 run = "make -C infra check"
+
+[tasks.test]
+run = "make test"
+
+[tasks."test:integration"]
+run = "make test-integration"

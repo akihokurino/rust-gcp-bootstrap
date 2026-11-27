@@ -42,3 +42,12 @@ The image includes the API, a Pub/Sub push receiver, a Cloud Tasks receiver, the
 ## Cloud Run
 
 The [Terraform configuration](infra/README.md) provisions Cloud Run, Firestore, Firebase Auth, GCS, Artifact Registry, Pub/Sub, Cloud Tasks, and IAM. The API accepts anonymous traffic at the Cloud Run ingress and enforces Firebase authentication in GraphQL. Worker invocations are authorized by Cloud Run IAM. The batch example accepts JSON in `TASK_PAYLOAD` and can run on a Cloud Scheduler cron schedule.
+
+## Tests
+
+```sh
+mise run test
+mise run test:integration
+```
+
+The first command runs the workspace tests without cloud credentials or Docker. The integration suite starts a disposable Firestore emulator container, then runs the GraphQL HTTP tests against it. The container is stopped on exit.

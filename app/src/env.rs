@@ -19,7 +19,7 @@ pub struct Env {
     pub from_email_address: String,
     pub sendgrid_api_key: String,
     pub sentry_dsn: Option<String>,
-    local_development: bool,
+    pub(crate) local_development: bool,
 }
 
 impl Env {

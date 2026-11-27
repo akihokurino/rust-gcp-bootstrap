@@ -45,3 +45,8 @@ deploy-worker:
 deploy-batch:
 	test -n "$(GOOGLE_CLOUD_PROJECT)" && test -n "$(SERVICE_ACCOUNT)"
 	gcloud run jobs deploy "$(SERVICE)" --project "$(GOOGLE_CLOUD_PROJECT)" --region "$(REGION)" --image "$(IMAGE)" --command /app/batch_fn --service-account "$(SERVICE_ACCOUNT)" --update-env-vars "GOOGLE_CLOUD_PROJECT=$(GOOGLE_CLOUD_PROJECT)"
+
+
+.PHONY: test-integration
+test-integration:
+	bash scripts/test-integration.sh

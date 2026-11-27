@@ -183,3 +183,10 @@ struct Claims {
     iat: u64,
     auth_time: u64,
 }
+
+#[cfg(test)]
+#[path = "../auth_contract.rs"]
+mod tests;
+
+#[cfg(test)]
+mod auth_fixture;

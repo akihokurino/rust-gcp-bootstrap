@@ -19,6 +19,10 @@ mod infra;
 pub mod jwt;
 pub mod util;
 
+#[cfg(feature = "integration-tests")]
+#[doc(hidden)]
+pub mod test_support;
+
 pub type AppResult<T> = Result<T, AppError>;
 
 #[derive(Clone)]
