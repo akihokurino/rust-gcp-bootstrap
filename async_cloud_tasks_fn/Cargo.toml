@@ -1,0 +1,10 @@
+[package]
+name = "async_cloud_tasks_fn"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+app = { path = "../app" }
+tracing = "0.1"
+serde_json = "1.0"
+actix-web = "4.14"

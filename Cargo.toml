@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = [
+    "api",
+    "app",
+    "async_pubsub_fn",
+    "async_cloud_tasks_fn",
+    "batch_fn",
+    "sync_fn",
+]

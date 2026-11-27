@@ -1,0 +1,8 @@
+[tools]
+rust = { version = "1.100.0", profile = "minimal", components = ["rustfmt", "clippy"] }
+lefthook = "2.2.2"
+ast-grep = "0.51.3"
+gcloud = "594.0.0"
+docker-cli = "29.4.0"
+docker-compose = "5.1.2"
+"aqua:docker/buildx" = "0.33.0"

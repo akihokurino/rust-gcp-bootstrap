@@ -1,0 +1,6 @@
+services:
+  db:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.0-emulators
+    command: [gcloud, beta, emulators, firestore, start, --host-port=0.0.0.0:8081, --project=demo-rust-gcp-bootstrap]
+    ports:
+      - "127.0.0.1:8081:8081"
