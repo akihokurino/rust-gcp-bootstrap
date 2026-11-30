@@ -5,10 +5,10 @@ use crate::graphql::service::AuthorizedUserId;
 use crate::graphql::service::types::order::{Order, OrderPayload};
 use crate::graphql::service::types::user::{Me, MePayload};
 use crate::graphql::shared::auth::require_authentication;
+use crate::graphql::shared::types::enum_value::Gender;
 use crate::graphql::shared::types::{BoolPayload, Date};
 use app::domain;
 use app::domain::types::asset_key::AssetKey;
-use app::domain::user::Gender;
 use app::errors::Kind::BadRequest;
 use app::errors::Kind::Forbidden;
 use app::errors::Kind::Internal;
@@ -106,7 +106,7 @@ impl DefaultMutation {
             uid,
             input.name.try_into().map_err(BadRequest.withf())?,
             input.birthdate.0,
-            input.gender,
+            input.gender.into(),
         );
 
         app.user_repository
@@ -136,7 +136,7 @@ impl DefaultMutation {
         let user = user.update(
             input.name.try_into().map_err(BadRequest.withf())?,
             input.birthdate.0,
-            input.gender,
+            input.gender.into(),
         );
         app.user_repository
             .update(app::adapter::DbConn::Tx(&mut tx), user.clone())

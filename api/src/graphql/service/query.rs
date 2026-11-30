@@ -5,7 +5,6 @@ use crate::graphql::service::types::user::{Me, MePayload, User, UserListPayload,
 use crate::graphql::service::{AppContext, AuthorizedUserId};
 use crate::graphql::shared::auth::require_authentication;
 use app::domain::types::asset_key::AssetKey;
-use app::domain::types::image_size::ImageSize;
 use app::errors::Kind::BadRequest;
 use app::errors::Kind::{Forbidden, Internal};
 use async_graphql::{Context, ID, MergedObject, Object};
@@ -40,7 +39,7 @@ impl DefaultQuery {
         }
 
         let presign_url = match (size, &app.image_cdn) {
-            (Some(size), Some(cdn)) => cdn.presign_for_get(&asset_key, size).await?,
+            (Some(size), Some(cdn)) => cdn.presign_for_get(&asset_key, size.into()).await?,
             _ => {
                 app.storage
                     .as_ref()
@@ -83,4 +82,12 @@ impl DefaultQuery {
             .ok_or_else(|| BadRequest.with("order not found"))?;
         Ok(Order::from(order).into())
     }
+}
+
+#[derive(async_graphql::Enum, Copy, Clone, Eq, PartialEq)]
+#[graphql(remote = "app::domain::types::image_size::ImageSize")]
+enum ImageSize {
+    Large,
+    Medium,
+    Small,
 }
